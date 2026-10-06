@@ -4,44 +4,124 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Exhibit A Studio</title>
-<style>
-  :root { color-scheme: light dark; }
-  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-         max-width: 760px; margin: 0 auto; padding: 2.5rem 1.25rem; line-height: 1.6; }
-  h1 { font-size: 2rem; margin-bottom: .25rem; }
-  .tag { color: #888; margin-top: 0; }
-  .card { border: 1px solid #8883; border-radius: 12px; padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
-  a { color: #2563eb; }
-  ol { padding-left: 1.2rem; }
-  footer { margin-top: 2.5rem; color: #888; font-size: .9rem; }
-</style>
+<meta name="description" content="Exhibit A Studio turns short written stories into narrated vertical videos and sends them to your own TikTok drafts for review.">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./icon.svg">
+<link rel="stylesheet" href="./site.css">
 </head>
 <body>
-  <h1>Exhibit A Studio</h1>
-  <p class="tag">A personal desktop tool for short-form video creation.</p>
+<header class="nav">
+  <a class="brand" href="./index.html"><img src="./icon.svg" alt="" width="32" height="32"> Exhibit A Studio</a>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#how">How it works</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
 
-  <div class="card">
-    <p><strong>What it does:</strong> Exhibit A Studio turns publicly available online stories
-    into short vertical videos (narration + captions) and helps its owner upload
-    them to <strong>their own TikTok account</strong> via TikTok's official
-    Content Posting API.</p>
-    <p><strong>How the TikTok integration works:</strong></p>
-    <ol>
-      <li>The user authorizes their own TikTok account (Login Kit, scope
-          <code>video.upload</code>).</li>
-      <li>The app uploads a finished video to the user's TikTok
-          inbox/drafts.</li>
-      <li>The user opens the TikTok app to review, caption, and finalize the
-          post. The app never posts publicly on its own.</li>
+<main>
+  <section class="hero">
+    <img src="./icon.svg" alt="Exhibit A Studio logo" width="120" height="120">
+    <h1>Story videos, ready for your TikTok drafts</h1>
+    <p class="lead">Exhibit A Studio is a desktop app that turns short written stories into
+      narrated vertical videos with word-by-word captions, then sends the finished file to
+      <strong>your own TikTok account</strong> as a draft. You review and publish every video yourself.</p>
+    <p><a class="btn" href="#how">See how it works</a></p>
+  </section>
+
+  <section id="features">
+    <h2>Features</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Story to script</h3>
+        <p>Picks publicly shared short stories and rewrites them into a tight spoken script
+          of about one minute, with a short verdict at the end.</p>
+      </div>
+      <div class="card">
+        <h3>Natural narration</h3>
+        <p>Generates the voice-over locally on your computer with an open-source
+          text-to-speech model. No audio is sent to a third-party service.</p>
+      </div>
+      <div class="card">
+        <h3>Vertical video</h3>
+        <p>Builds a 1080×1920 video: credited background footage, synced captions and a
+          title card, sized for TikTok and other short-form platforms.</p>
+      </div>
+      <div class="card">
+        <h3>Send to TikTok drafts</h3>
+        <p>Uploads the finished video to your TikTok inbox through TikTok's official
+          Content Posting API. Nothing is posted publicly without you.</p>
+      </div>
+      <div class="card">
+        <h3>Credits built in</h3>
+        <p>Every background clip carries its creator and licence, and the credit is
+          added to the suggested caption automatically.</p>
+      </div>
+      <div class="card">
+        <h3>Runs on your machine</h3>
+        <p>A local app with a local database. Your TikTok tokens never leave your
+          computer except to call TikTok.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><strong>Connect TikTok.</strong> Sign in with TikTok (Login Kit) and grant the
+        <code>video.upload</code> permission to your own account.</li>
+      <li><strong>Create videos.</strong> The app writes the script, records the narration and
+        renders the vertical video on your computer.</li>
+      <li><strong>Send to drafts.</strong> The app uploads the video to your TikTok inbox.
+        You get a notification in the TikTok app.</li>
+      <li><strong>Review and post.</strong> In the TikTok app you edit the caption, add sounds
+        or effects, choose privacy settings and publish, or delete the draft.</li>
     </ol>
-  </div>
+  </section>
 
-  <p><strong>Legal:</strong>
-     <a href="./privacy.html">Privacy Policy</a> &nbsp;·&nbsp;
-     <a href="./terms.html">Terms of Service</a></p>
+  <section id="faq">
+    <h2>FAQ</h2>
+    <details>
+      <summary>Does Exhibit A Studio post to TikTok automatically?</summary>
+      <p>No. It only uses the <code>video.upload</code> scope, which places videos in your
+        TikTok inbox as drafts. You finish and publish each post in the TikTok app.</p>
+    </details>
+    <details>
+      <summary>Which TikTok data does the app access?</summary>
+      <p>Only the OAuth tokens needed to upload videos to the account you connected.
+        It does not read your profile, followers, messages or videos. See the
+        <a href="./privacy.html">Privacy Policy</a>.</p>
+    </details>
+    <details>
+      <summary>How do I disconnect my TikTok account?</summary>
+      <p>Revoke Exhibit A Studio in TikTok under Settings and privacy → Security →
+        Manage app permissions, and delete the local token file. Both remove access immediately.</p>
+    </details>
+    <details>
+      <summary>Is there an account or login on this website?</summary>
+      <p>No. This website describes the app and hosts its legal pages. The app itself
+        runs on your computer.</p>
+    </details>
+    <details>
+      <summary>Who owns the stories?</summary>
+      <p>Rights stay with the original authors. Videos are rewritten summaries for
+        entertainment and commentary. See the <a href="./terms.html">Terms of Service</a>.</p>
+    </details>
+  </section>
 
-  <footer>
-    Personal, single-user application. Contact: schwarzmatteo57@gmail.com
-  </footer>
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Questions, bug reports or data requests:
+      <a href="mailto:schwarzmatteo57@gmail.com">schwarzmatteo57@gmail.com</a></p>
+  </section>
+</main>
+
+<footer>
+  <span>© 2026 Exhibit A Studio</span>
+  <a href="./privacy.html">Privacy Policy</a>
+  <a href="./terms.html">Terms of Service</a>
+  <a href="mailto:schwarzmatteo57@gmail.com">Contact</a>
+</footer>
 </body>
 </html>
