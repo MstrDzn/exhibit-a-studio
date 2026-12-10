@@ -20,7 +20,7 @@
 </header>
 <main class="doc">
   <h1>Privacy Policy — Exhibit A Studio</h1>
-  <p class="updated">Last updated: 2026-10-06</p>
+  <p class="updated">Last updated: 2026-12-10</p>
 
   <p>Exhibit A Studio ("the App") is a personal desktop application that helps its
   own user turn publicly available online stories into short vertical videos and upload them
@@ -35,16 +35,21 @@
   <ul>
     <li><strong>TikTok authorization tokens.</strong> When you connect your
     TikTok account, the App receives an OAuth access token and refresh token for
-    the <code>video.upload</code> scope. These tokens are stored
+    the <code>user.info.basic</code> and <code>video.upload</code> scopes. These tokens are stored
     <strong>only on your local computer</strong> (a <code>tiktok_token.json</code>
-    file) and are used solely to upload your videos to your own TikTok inbox.</li>
+    file) and are used only as described below.</li>
+    <li><strong>Basic TikTok profile.</strong> With the <code>user.info.basic</code>
+    scope the App reads the connected account's open ID and display name, only to
+    show you which account is connected. They are displayed on your screen and not
+    stored.</li>
     <li><strong>Public online content.</strong> The App reads publicly available online
     forum posts to generate videos. No third-party account login is required.</li>
   </ul>
 
   <h2>How data is used</h2>
-  <p>Tokens are used exclusively to call TikTok's Content Posting API on your
-  behalf, to upload videos you created to your own TikTok inbox/drafts. The App
+  <p>Tokens are used exclusively to call TikTok's APIs on your behalf: the
+  Content Posting API, to upload videos you created to your own TikTok inbox/drafts,
+  and the user info endpoint, to show which account is connected. The App
   does not use this data for any other purpose.</p>
 
   <h2>Data sharing</h2>

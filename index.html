@@ -70,7 +70,8 @@
     <h2>How it works</h2>
     <ol class="steps">
       <li><strong>Connect TikTok.</strong> Sign in with TikTok (Login Kit) and grant the
-        <code>video.upload</code> permission to your own account.</li>
+        <code>user.info.basic</code> and <code>video.upload</code> permissions to your own
+        account. The app shows the name of the connected account.</li>
       <li><strong>Create videos.</strong> The app writes the script, records the narration and
         renders the vertical video on your computer.</li>
       <li><strong>Send to drafts.</strong> The app uploads the video to your TikTok inbox.
@@ -84,13 +85,15 @@
     <h2>FAQ</h2>
     <details>
       <summary>Does Exhibit A Studio post to TikTok automatically?</summary>
-      <p>No. It only uses the <code>video.upload</code> scope, which places videos in your
+      <p>No. It only uses the <code>video.upload</code> scope (plus <code>user.info.basic</code>
+        to show which account is connected), which places videos in your
         TikTok inbox as drafts. You finish and publish each post in the TikTok app.</p>
     </details>
     <details>
       <summary>Which TikTok data does the app access?</summary>
-      <p>Only the OAuth tokens needed to upload videos to the account you connected.
-        It does not read your profile, followers, messages or videos. See the
+      <p>The OAuth tokens needed to upload videos to the account you connected, and that
+        account's display name and open ID, to show you which account is
+        connected. It does not read your followers, messages or videos. See the
         <a href="./privacy.html">Privacy Policy</a>.</p>
     </details>
     <details>
